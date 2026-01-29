@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UK Ear Care - Online Booking</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f7fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0078D7 0%, #005a9e 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            fontSize: '2.5rem';
+            fontWeight: '700';
+            letterSpacing: '0.1em';
+            margin-bottom: 20px;
+        }
+        
+        .progress-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .progress-step {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .progress-step.active {
+            background: white;
+            color: #0078D7;
+            transform: scale(1.2);
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .step-content {
+            display: none;
+        }
+        
+        .step-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 { color: #1f2937; margin-bottom: 30px; font-size: 1.8rem; }
+        h3 { color: #374151; margin: 30px 0 20px; font-size: 1.3rem; }
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .card:hover {
+            border-color: #0078D7;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 120, 215, 0.2);
+        }
+        
+        .card.selected {
+            border-color: #10b981;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.2);
+        }
+        
+        .service-card {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            padding: 20px;
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            flex-shrink: 0;
+        }
+        
+        .service-content {
+            flex: 1;
+        }
+        
+        .feature-list {
+            margin: 10px 0;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .feature-tick {
+            color: #10b981;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border: 2px solid #0078D7;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+        
+        .warning-box {
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 12px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+        
+        .warning-red {
+            background: #fee2e2;
+            border: 2px solid #dc2626;
+        }
+        
+        .warning-amber {
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+        }
+        
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #0078D7 0%, #005a9e 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 120, 215, 0.4);
+        }
+        
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 120, 215, 0.5);
+        }
+        
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #475569;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #0078D7;
+            box-shadow: 0 0 0 3px rgba(0, 120, 215, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #374151;
+        }
+        
+        .option-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .option-btn {
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+        
+        .option-btn.selected {
+            border-color: #0078D7;
+            background: #e3f2fd;
+            color: #0078D7;
+        }
+        
+        /* Calendar styles */
+        .calendar-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .calendar-nav-btn {
+            background: white;
+            border: 2px solid #d1d5db;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+            color: #0078D7;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+        
+        .calendar-day-header {
+            text-align: center;
+            font-weight: 700;
+            color: #6b7280;
+            padding: 12px 0;
+        }
+        
+        .calendar-day-cell {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+        }
+        
+        .calendar-day-cell.empty {
+            background: transparent;
+            border: none;
+            cursor: default;
+        }
+        
+        .calendar-day-cell:hover:not(.disabled):not(.selected):not(.empty) {
+            background: #e3f2fd;
+            border-color: #0078D7;
+        }
+        
+        .calendar-day-cell.disabled {
+            color: #d1d5db;
+            cursor: not-allowed;
+            opacity: 0.4;
+        }
+        
+        .calendar-day-cell.today {
+            border-color: #fbbf24;
+            background: #fef3c7;
+        }
+        
+        .calendar-day-cell.selected {
+            background: linear-gradient(135deg, #0078D7 0%, #005a9e 100%);
+            color: white;
+            border-color: #0078D7;
+            transform: scale(1.1);
+        }
+        
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .time-slot {
+            padding: 15px;
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .time-slot:hover {
+            border-color: #0078D7;
+            background: #e3f2fd;
+        }
+        
+        .time-slot.selected {
+            background: #10b981;
+            color: white;
+            border-color: #10b981;
+        }
+        
+        .summary-box {
+            background: linear-gradient(135deg, #0078D7 0%, #005a9e 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .summary-item:last-child {
+            border-bottom: none;
+            padding-top: 20px;
+            margin-top: 10px;
+            border-top: 2px solid rgba(255, 255, 255, 0.5);
+            font-size: 1.3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>UK EAR CARE</h1>
+        <div class="progress-bar">
+            <div class="progress-step active" id="step1">1</div>
+            <div class="progress-step" id="step2">2</div>
+            <div class="progress-step" id="step3">3</div>
+            <div class="progress-step" id="step4">4</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- STEP 1 -->
+        <div class="step-content active" id="content1">
+            <h2>Step 1: Choose Location & Service</h2>
+            
+            <h3>Select Your Clinic</h3>
+            <div class="cards" id="locationCards">
+                <div class="card" onclick="selectLocation(1, 'Glasgow Clinic')">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">🏥</div>
+                    <h4 style="margin-bottom: 10px;">Glasgow Clinic</h4>
+                    <p style="color: #6b7280; font-size: 0.95rem;">First Floor<br>22 Milnpark Street<br>Kinning Park<br>Glasgow G41 1BB</p>
+                    <p style="color: #0078D7; font-weight: 600; margin-top: 10px;">☎ 0141 459 0005</p>
+                </div>
+                <div class="card" onclick="selectLocation(2, 'Manchester Clinic')">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">🏥</div>
+                    <h4 style="margin-bottom: 10px;">Manchester Clinic</h4>
+                    <p style="color: #6b7280; font-size: 0.95rem;">Piccadilly Business Centre<br>Aldow Enterprise Park<br>Manchester M12 6AE</p>
+                    <p style="color: #0078D7; font-weight: 600; margin-top: 10px;">☎ 0161 399 5268</p>
+                </div>
+            </div>
+
+            <div id="serviceSelection" style="display: none;">
+                <h3>Select Service Type</h3>
+                <div class="cards">
+                    <div class="card service-card" onclick="selectService('clinical', 'Clinical Visit')">
+                        <div class="service-icon">🏥</div>
+                        <div class="service-content">
+                            <h4>Clinical Visit</h4>
+                            <p style="color: #6b7280; font-size: 0.85rem; margin-bottom: 10px;">Visit us at the clinic</p>
+                            <div class="feature-list">
+                                <div class="feature-item"><span class="feature-tick">✓</span> Full Ear Health Check</div>
+                                <div class="feature-item"><span class="feature-tick">✓</span> Ear Wax Removal</div>
+                                <div class="feature-item"><span class="feature-tick">✓</span> Aftercare Advice</div>
+                            </div>
+                            <p style="color: #0078D7; font-weight: 700; margin-top: 10px;">From £45</p>
+                        </div>
+                    </div>
+                    <div class="card service-card" onclick="selectService('home', 'Home Visit')">
+                        <div class="service-icon">🏠</div>
+                        <div class="service-content">
+                            <h4>Home Visit</h4>
+                            <p style="color: #6b7280; font-size: 0.85rem; margin-bottom: 10px;">We come to you</p>
+                            <div class="feature-list">
+                                <div class="feature-item"><span class="feature-tick">✓</span> Full Ear Health Check</div>
+                                <div class="feature-item"><span class="feature-tick">✓</span> Ear Wax Removal</div>
+                                <div class="feature-item"><span class="feature-tick">✓</span> Aftercare Advice</div>
+                            </div>
+                            <p style="color: #0078D7; font-weight: 700; margin-top: 10px;">From £85</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <button class="btn btn-primary" onclick="goToStep(2)" id="continueStep1">Continue →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step-content" id="content2">
+            <h2>Step 2: Choose Service Package</h2>
+            
+            <div class="cards" id="packageCards"></div>
+
+            <div class="info-box">
+                <h4 style="color: #0078D7; margin-bottom: 10px;">Treatment Methods Available</h4>
+                <p style="color: #374151; font-size: 0.95rem;">
+                    Our specialists use <strong>microsuction</strong> or <strong>water irrigation</strong> techniques based on your ear condition and medical history. The best method will be determined during your consultation.
+                </p>
+            </div>
+
+            <div id="homeVisitForm" style="display: none;">
+                <!-- Home visit form will be inserted here -->
+            </div>
+
+            <div class="buttons">
+                <button class="btn btn-secondary" onclick="goToStep(1)">← Back</button>
+                <button class="btn btn-primary" onclick="goToStep(3)" id="continueStep2" disabled>Continue →</button>
+            </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step-content" id="content3">
+            <h2>Step 3: Choose Date & Time</h2>
+            
+            <h3>Select Date</h3>
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button class="calendar-nav-btn" onclick="changeMonth(-1)">‹</button>
+                    <h4 id="monthDisplay" style="font-size: 1.5rem; font-weight: 700; color: #1f2937;"></h4>
+                    <button class="calendar-nav-btn" onclick="changeMonth(1)">›</button>
+                </div>
+                <div class="calendar-grid" id="calendarGrid"></div>
+            </div>
+
+            <div id="timeSelection" style="display: none;">
+                <h3>Available Times</h3>
+                <p style="text-align: center; color: #6b7280; margin-bottom: 15px;">Open 7 days a week until 9pm</p>
+                <div class="time-grid" id="timeGrid"></div>
+            </div>
+
+            <div class="buttons">
+                <button class="btn btn-secondary" onclick="goToStep(2)">← Back</button>
+                <button class="btn btn-primary" onclick="goToStep(4)" id="continueStep3" disabled>Continue →</button>
+            </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="step-content" id="content4">
+            <h2>Step 4: Your Details</h2>
+            
+            <div style="max-width: 600px; margin: 0 auto;">
+                <h3>Personal Information</h3>
+                
+                <div class="form-group">
+                    <label>Name *</label>
+                    <input type="text" id="name" placeholder="John Smith">
+                </div>
+
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="email" placeholder="john@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Telephone *</label>
+                    <input type="tel" id="phone" placeholder="07700 123456">
+                </div>
+
+                <h3>Medical Questions</h3>
+
+                <div style="background: #f9fafb; border: 2px solid #e5e7eb; border-radius: 10px; padding: 20px; margin-bottom: 20px;">
+                    <label>1) Are you currently taking medication for an active ear infection? *</label>
+                    <div style="display: flex; gap: 20px; margin: 15px 0;">
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: normal;">
+                            <input type="radio" name="infection" value="yes" onchange="toggleInfectionWarning(true)"> Yes
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: normal;">
+                            <input type="radio" name="infection" value="no" onchange="toggleInfectionWarning(false)"> No
+                        </label>
+                    </div>
+                    <div id="infectionWarning" style="display: none;" class="warning-box warning-red">
+                        <span style="font-size: 1.2rem;">⚠️</span>
+                        <div>
+                            <p style="font-weight: 600; margin-bottom: 6px; color: #991b1b;">Important Notice</p>
+                            <p style="color: #7f1d1d; font-size: 0.9rem;">If you have a current ear infection we cannot remove wax without written consent from a GP or ENT Doctor.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: #f9fafb; border: 2px solid #e5e7eb; border-radius: 10px; padding: 20px; margin-bottom: 30px;">
+                    <label>2) Do you have a history of perforations? *</label>
+                    <div style="display: flex; gap: 20px; margin: 15px 0;">
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: normal;">
+                            <input type="radio" name="perforation" value="yes" onchange="togglePerforationWarning(true)"> Yes
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: normal;">
+                            <input type="radio" name="perforation" value="no" onchange="togglePerforationWarning(false)"> No
+                        </label>
+                    </div>
+                    <div id="perforationWarning" style="display: none;" class="warning-box warning-amber">
+                        <span style="font-size: 1.2rem;">⚠️</span>
+                        <div>
+                            <p style="font-weight: 600; margin-bottom: 6px; color: #92400e;">Important Notice</p>
+                            <p style="color: #78350f; font-size: 0.9rem;">If you have previously perforated your ear in the last 4 weeks, please contact us before booking.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-box">
+                    <h3 style="color: white; margin-bottom: 20px;">Booking Summary</h3>
+                    <div class="summary-item">
+                        <span>Location:</span>
+                        <strong id="summaryLocation"></strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Service:</span>
+                        <strong id="summaryService"></strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Treatment:</span>
+                        <strong id="summaryPackage"></strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Date & Time:</span>
+                        <strong id="summaryDateTime"></strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Total Price:</span>
+                        <strong style="color: #fbbf24; font-size: 1.5rem;" id="summaryPrice"></strong>
+                    </div>
+                </div>
+
+                <p style="text-align: center; color: #6b7280; font-size: 0.95rem; margin-bottom: 20px;">
+                    If no wax removal is required, our consultation fee is £20
+                </p>
+            </div>
+
+            <div class="buttons">
+                <button class="btn btn-secondary" onclick="goToStep(3)">← Back</button>
+                <button class="btn btn-primary" onclick="completeBooking()">✓ Complete Booking</button>
+            </div>
+        </div>
+
+        <!-- CONFIRMATION PAGE -->
+        <div class="step-content" id="confirmation">
+            <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+                <div style="font-size: 4rem; margin-bottom: 20px;">✅</div>
+                <h2 style="color: #10b981; margin-bottom: 20px;">Booking Confirmed!</h2>
+                
+                <div class="summary-box" style="text-align: left; margin: 30px 0;">
+                    <h3 style="color: white; margin-bottom: 20px;">Your Appointment Details</h3>
+                    <div class="summary-item">
+                        <span>Name:</span>
+                        <strong id="confirmName"></strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Location:</span>
+                        <strong id="confirmLocation"></strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Service:</span>
+                        <strong id="confirmService"></strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Date & Time:</span>
+                        <strong id="confirmDateTime"></strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Confirmation sent to:</span>
+                        <strong id="confirmEmail"></strong>
+                    </div>
+                </div>
+
+                <div id="oliveOilAdvice" style="display: none; background: #dcfce7; border: 2px solid #10b981; border-radius: 12px; padding: 20px; margin: 30px 0; text-align: left;">
+                    <div style="display: flex; gap: 15px; align-items: flex-start;">
+                        <span style="font-size: 2rem;">💧</span>
+                        <div>
+                            <h4 style="color: #065f46; margin-bottom: 10px; font-size: 1.1rem;">Before Your Appointment</h4>
+                            <p style="color: #064e3b; line-height: 1.6; margin-bottom: 10px;">
+                                To help soften ear wax and make removal easier, we recommend using <strong>olive oil ear drops</strong> twice daily for 3-5 days before your appointment.
+                            </p>
+                            <p style="color: #064e3b; font-size: 0.9rem; font-style: italic;">
+                                This is optional but can improve treatment effectiveness.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: white; border: 2px solid #e5e7eb; border-radius: 12px; padding: 30px; margin: 30px 0; text-align: left;">
+                    <h3 style="color: #374151; margin-bottom: 20px; text-align: center;">📋 Complete Your Consultation Form</h3>
+                    <p style="color: #6b7280; text-align: center; margin-bottom: 25px; line-height: 1.6;">
+                        Before your appointment, please complete a short medical consultation form. This helps us provide the best possible care.
+                    </p>
+
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <button class="btn btn-primary" onclick="fillFormNow()" style="width: 100%; padding: 16px;">
+                            ✏️ Fill Out Form Now (2 minutes)
+                        </button>
+
+                        <button class="btn" onclick="remindMe24Hours()" style="width: 100%; padding: 16px; background: #fff; border: 2px solid #0078D7; color: #0078D7;">
+                            ⏰ Remind Me in 24 Hours
+                        </button>
+
+                        <button class="btn" onclick="sendToSomeoneElse()" style="width: 100%; padding: 16px; background: #fff; border: 2px solid #0078D7; color: #0078D7;">
+                            📱 Send Form to Someone Else
+                        </button>
+                    </div>
+
+                    <p style="color: #dc2626; text-align: center; margin-top: 20px; font-size: 0.9rem; font-weight: 600;">
+                        ⚠️ Please complete the form at least 24 hours before your appointment
+                    </p>
+                </div>
+
+                <div style="background: #f9fafb; border-radius: 12px; padding: 20px; text-align: left;">
+                    <h4 style="color: #374151; margin-bottom: 15px;">What Happens Next?</h4>
+                    <ul style="color: #6b7280; line-height: 2; padding-left: 20px;">
+                        <li>You'll receive a confirmation email shortly</li>
+                        <li>A reminder SMS will be sent 24 hours before your appointment</li>
+                        <li>If you haven't completed the form, we'll send a reminder</li>
+                        <li>Arrive 5 minutes early to your appointment</li>
+                    </ul>
+                </div>
+
+                <p style="color: #6b7280; margin-top: 30px;">
+                    Need to make changes? Contact us at <strong style="color: #0078D7;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e481859697a4918f81859687859681ca878b89">[email&#160;protected]</a></strong> or call your clinic
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        const booking = {
+            location: null,
+            locationName: '',
+            service: null,
+            serviceName: '',
+            package: null,
+            packageName: '',
+            packagePrice: 0,
+            date: null,
+            time: null,
+            homeVisit: {
+                type: '',
+                forWhom: '',
+                postcode: '',
+                address: ''
+            }
+        };
+
+        let currentMonth = new Date();
+        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                           'July', 'August', 'September', 'October', 'November', 'December'];
+        const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const times = ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '18:00', '19:00', '20:00', '20:30'];
+
+        function goToStep(step) {
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`content${i}`).classList.remove('active');
+                document.getElementById(`step${i}`).classList.remove('active');
+            }
+            document.getElementById(`content${step}`).classList.add('active');
+            document.getElementById(`step${step}`).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (step === 2) loadPackages();
+            if (step === 3) generateCalendar();
+            if (step === 4) updateSummary();
+        }
+
+        function selectLocation(id, name) {
+            booking.location = id;
+            booking.locationName = name;
+            
+            document.querySelectorAll('#locationCards .card').forEach(c => c.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            
+            document.getElementById('serviceSelection').style.display = 'block';
+            
+            setTimeout(() => {
+                const serviceSection = document.getElementById('serviceSelection');
+                if (serviceSection) {
+                    serviceSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }, 100);
+        }
+
+        function selectService(type, name) {
+            booking.service = type;
+            booking.serviceName = name;
+            
+            document.querySelectorAll('.service-card').forEach(c => c.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            
+            setTimeout(() => {
+                const btn = document.getElementById('continueStep1');
+                if (btn) {
+                    btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }, 100);
+        }
+
+        function loadPackages() {
+            const packages = booking.service === 'clinical' ? [
+                { id: 1, name: 'Single Ear - Microsuction Removal', price: 45, desc: 'Professional microsuction or irrigation ear wax removal for one ear' },
+                { id: 2, name: 'Both Ears - Microsuction Removal', price: 60, desc: 'Professional microsuction or irrigation ear wax removal for both ears' }
+            ] : [
+                { id: 3, name: 'Home Visit Service', price: 85, desc: 'Professional microsuction or irrigation ear wax removal at your location' }
+            ];
+
+            let html = '';
+            packages.forEach(pkg => {
+                html += `
+                    <div class="card" onclick="selectPackage(${pkg.id}, '${pkg.name}', ${pkg.price})">
+                        <h4 style="margin-bottom: 10px;">${pkg.name}</h4>
+                        <p style="color: #6b7280; font-size: 0.95rem; margin-bottom: 10px;">${pkg.desc}</p>
+                        <div style="font-size: 1.8rem; font-weight: 700; color: #0078D7;">£${pkg.price}</div>
+                        <p style="font-size: 0.85rem; color: #6b7280; margin-top: 8px;">Includes consultation fee</p>
+                    </div>
+                `;
+            });
+            document.getElementById('packageCards').innerHTML = html;
+
+            // Show home visit form if needed
+            if (booking.service === 'home') {
+                document.getElementById('homeVisitForm').innerHTML = `
+                    <div style="background: white; border: 2px solid #e5e7eb; border-radius: 12px; padding: 24px; margin: 30px 0;">
+                        <h3 style="color: #374151; margin-bottom: 20px;">Home Visit Details</h3>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <label>Visit Location Type *</label>
+                            <div class="option-buttons">
+                                <div class="option-btn" onclick="selectHomeOption('type', 'Home', this)">Home</div>
+                                <div class="option-btn" onclick="selectHomeOption('type', 'Workplace', this)">Workplace</div>
+                                <div class="option-btn" onclick="selectHomeOption('type', 'Care Home', this)">Care Home</div>
+                                <div class="option-btn" onclick="selectHomeOption('type', 'Hospital', this)">Hospital</div>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 20px;">
+                            <label>Who is this appointment for? *</label>
+                            <div style="display: flex; gap: 12px;">
+                                <div class="option-btn" style="flex: 1;" onclick="selectHomeOption('forWhom', 'myself', this)">For Myself</div>
+                                <div class="option-btn" style="flex: 1;" onclick="selectHomeOption('forWhom', 'someone_else', this)">For Someone Else</div>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 20px;">
+                            <label>Postcode *</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="text" id="postcode" placeholder="e.g. G41 1BB" onchange="booking.homeVisit.postcode = this.value.toUpperCase()" style="flex: 1;">
+                                <button class="btn btn-primary" style="white-space: nowrap;">Find Address</button>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 20px;">
+                            <label>Full Address *</label>
+                            <textarea id="address" placeholder="Enter your full address" rows="3" onchange="booking.homeVisit.address = this.value"></textarea>
+                            <p style="font-size: 0.85rem; color: #6b7280; margin-top: 6px;">Please include building name/number, street, and city</p>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('homeVisitForm').style.display = 'block';
+            } else {
+                document.getElementById('homeVisitForm').style.display = 'none';
+            }
+        }
+
+        function selectHomeOption(field, value, element) {
+            booking.homeVisit[field] = value;
+            element.parentElement.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+            element.classList.add('selected');
+            checkStep2Complete();
+        }
+
+        function selectPackage(id, name, price) {
+            booking.package = id;
+            booking.packageName = name;
+            booking.packagePrice = price;
+            
+            document.querySelectorAll('#packageCards .card').forEach(c => c.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            
+            checkStep2Complete();
+        }
+
+        function checkStep2Complete() {
+            const btn = document.getElementById('continueStep2');
+            if (booking.service === 'clinical') {
+                btn.disabled = !booking.package;
+            } else {
+                btn.disabled = !booking.package || !booking.homeVisit.type || !booking.homeVisit.forWhom || !booking.homeVisit.postcode || !booking.homeVisit.address;
+            }
+        }
+
+        function generateCalendar() {
+            const year = currentMonth.getFullYear();
+            const month = currentMonth.getMonth();
+            
+            document.getElementById('monthDisplay').textContent = `${monthNames[month]} ${year}`;
+            
+            const firstDay = new Date(year, month, 1);
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const startDayOfWeek = firstDay.getDay();
+            
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            let html = '';
+            dayNames.forEach(day => html += `<div class="calendar-day-header">${day}</div>`);
+            
+            for (let i = 0; i < startDayOfWeek; i++) {
+                html += '<div class="calendar-day-cell empty"></div>';
+            }
+            
+            for (let day = 1; day <= daysInMonth; day++) {
+                const currentDate = new Date(year, month, day);
+                const isPast = currentDate < today;
+                const isToday = currentDate.getTime() === today.getTime();
+                const dateString = currentDate.toISOString().split('T')[0];
+                const isSelected = booking.date === dateString;
+                
+                let classes = 'calendar-day-cell';
+                if (isPast) classes += ' disabled';
+                if (isToday) classes += ' today';
+                if (isSelected) classes += ' selected';
+                
+                html += `<div class="${classes}" onclick="selectDate('${dateString}', ${isPast})">${day}</div>`;
+            }
+            
+            document.getElementById('calendarGrid').innerHTML = html;
+        }
+
+        function changeMonth(direction) {
+            const newMonth = new Date(currentMonth);
+            newMonth.setMonth(currentMonth.getMonth() + direction);
+            currentMonth = newMonth;
+            generateCalendar();
+        }
+
+        function selectDate(dateString, isPast) {
+            if (isPast) return;
+            
+            booking.date = dateString;
+            booking.time = null;
+            generateCalendar();
+            
+            document.getElementById('timeSelection').style.display = 'block';
+            
+            let html = '';
+            times.forEach(time => {
+                const isSelected = booking.time === time;
+                html += `<div class="time-slot ${isSelected ? 'selected' : ''}" onclick="selectTime('${time}')">🕐 ${time}</div>`;
+            });
+            document.getElementById('timeGrid').innerHTML = html;
+            
+            document.getElementById('continueStep3').disabled = true;
+            
+            setTimeout(() => {
+                document.getElementById('timeSelection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+
+        function selectTime(time) {
+            booking.time = time;
+            
+            document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            
+            document.getElementById('continueStep3').disabled = false;
+        }
+
+        function updateSummary() {
+            document.getElementById('summaryLocation').textContent = booking.locationName;
+            document.getElementById('summaryService').textContent = booking.serviceName;
+            document.getElementById('summaryPackage').textContent = booking.packageName;
+            
+            const date = new Date(booking.date);
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = date.toLocaleDateString('en-GB', options);
+            document.getElementById('summaryDateTime').textContent = `${formattedDate} at ${booking.time}`;
+            
+            document.getElementById('summaryPrice').textContent = `£${booking.packagePrice}`;
+        }
+
+        function toggleInfectionWarning(show) {
+            document.getElementById('infectionWarning').style.display = show ? 'flex' : 'none';
+        }
+
+        function togglePerforationWarning(show) {
+            document.getElementById('perforationWarning').style.display = show ? 'flex' : 'none';
+        }
+
+        function completeBooking() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+
+            if (!name || !email || !phone) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Store customer info
+            booking.customerName = name;
+            booking.customerEmail = email;
+            booking.customerPhone = phone;
+
+            // Check if they answered medical questions
+            const hasInfection = document.querySelector('input[name="infection"]:checked');
+            const hasPerforation = document.querySelector('input[name="perforation"]:checked');
+            
+            if (!hasInfection || !hasPerforation) {
+                alert('Please answer both medical questions');
+                return;
+            }
+
+            const infectionValue = hasInfection.value === 'yes';
+            const perforationValue = hasPerforation.value === 'yes';
+
+            // Hide all steps
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`content${i}`).classList.remove('active');
+                document.getElementById(`step${i}`).style.display = 'none';
+            }
+
+            // Show confirmation
+            document.getElementById('confirmation').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Fill confirmation details
+            document.getElementById('confirmName').textContent = name;
+            document.getElementById('confirmLocation').textContent = booking.locationName;
+            document.getElementById('confirmService').textContent = booking.serviceName;
+            document.getElementById('confirmEmail').textContent = email;
+            
+            const date = new Date(booking.date);
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = date.toLocaleDateString('en-GB', options);
+            document.getElementById('confirmDateTime').textContent = `${formattedDate} at ${booking.time}`;
+
+            // Show olive oil advice only if no infection and no recent perforation
+            if (!infectionValue && !perforationValue) {
+                document.getElementById('oliveOilAdvice').style.display = 'block';
+            }
+        }
+
+        function fillFormNow() {
+            alert('📋 Consultation Form\n\nThe full consultation form with all fields from your EARWAXFORM.docx will open here.\n\nIt will:\n✓ Pre-fill your name, email, phone\n✓ Show patient details section if "For Someone Else"\n✓ Include all 11 medical questions\n✓ Have consent checkboxes\n✓ Auto-date today\n\nThis is ready to integrate with your backend!');
+        }
+
+        function remindMe24Hours() {
+            alert('✅ Reminder Set!\n\nWe\'ll send you an email and SMS reminder in 24 hours to complete your consultation form.');
+            // In production: API call to set reminder
+        }
+
+        function sendToSomeoneElse() {
+            const phone = prompt('Enter the mobile number to send the form link to:\n(Format: 07700 123456)');
+            if (phone) {
+                alert(`✅ Form Link Sent!\n\nWe've sent an SMS with the consultation form link to ${phone}.\n\nThey can complete it on your behalf.`);
+                // In production: API call to send SMS
+            }
+        }
+        function backToConfirmation() {
+            document.getElementById('consultationForm').classList.remove('active');
+            document.getElementById('confirmation').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function submitConsultationForm() {
+            // Validation
+            const requiredChecked = document.getElementById('consentTerms').checked;
+            if (!requiredChecked) {
+                alert('Please agree to the terms and conditions');
+                return;
+            }
+
+            alert('✅ Consultation Form Submitted!\\n\\nThank you for completing the form.\\n\\nYou\'re all set for your appointment!\\n\\nWe\'ll see you soon.');
+            
+            // In production: Submit to backend API
+            // Then show final confirmation
+        }
+
+        // Set today's date
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            if (document.getElementById('consentDate')) {
+                document.getElementById('consentDate').value = today;
+            }
+        });
+    </script>
+</body>
+</html>
